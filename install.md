@@ -1,5 +1,8 @@
 # Windows 11 安装步骤
 
+> **系统要求**: Windows 10 或 11。不支持 Win7/8 ——
+> claude CLI 要求 Win10+,Git for Windows 2.46 起已放弃 Win7/8,winget 仅 Win10 1809+。
+
 全程在 **PowerShell** 中操作。预计 5 分钟。
 
 ## 1. 安装 Git for Windows

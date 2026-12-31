@@ -22,6 +22,7 @@ g ai       # AI 生成 commit message 并提交
 
 ## 依赖
 
-- Windows 11 + PowerShell 5.1+(推荐 Windows Terminal / PowerShell 7)
+- **Windows 10 / 11**(不支持 Win7/8: claude CLI、Git for Windows 2.46+、winget 均要求 Win10+)
+- PowerShell 5.1+(推荐 Windows Terminal / PowerShell 7)
 - [Git for Windows](https://git-scm.com/download/win)
 - [Claude CLI](https://docs.anthropic.com/en/docs/claude-code)
