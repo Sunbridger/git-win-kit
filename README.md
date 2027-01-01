@@ -11,7 +11,7 @@ Windows 10 / 11 开发环境配置与使用说明：Git 快捷别名、WezTerm �
 | [`powershell/`](powershell/README.md) | Windows PowerShell profile：`g` 函数与 Oh My Zsh `robbyrussell` 风格彩色提示符 |
 | [`magic-keyboard/`](magic-keyboard/README.md) | Apple 妙控键盘在 Windows 下使用 PowerToys 的键位映射说明 |
 | [`magic-trackpad/`](magic-trackpad/README.md) | Apple 妙控板 2 驱动：上游稳定版 v2.3.1 的官方下载地址、校验值和安装说明（仓库不保存二进制） |
-| [`vscode-ext/`](vscode-ext/README.md) | VS Code 扩展离线包：翻译（英汉词典）1.1.1 ZIP（内含原始 VSIX） |
+| [`vscode-ext/`](vscode-ext/README.md) | VS Code 扩展离线包：Code Translate 1.0.20 ZIP（内含原始 VSIX） |
 
 ## 文件放置位置
 
