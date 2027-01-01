@@ -12,6 +12,22 @@ Windows 10 / 11 开发环境配置与使用说明：Git 快捷别名、WezTerm �
 | [`magic-keyboard/`](magic-keyboard/README.md) | Apple 妙控键盘在 Windows 下使用 PowerToys 的键位映射说明 |
 | [`magic-trackpad/`](magic-trackpad/README.md) | Apple 妙控板 2 驱动：上游稳定版 v2.3.1 的官方下载地址、校验值和安装说明（仓库不保存二进制） |
 
+## 文件放置位置
+
+下表是各仓库文件在 Windows 中的默认生效位置。请把 `<你的用户名>` 替换为实际 Windows 用户名；**仓库目录本身不是生效位置**，需要按组件 README 复制或合并。
+
+| 仓库中的文件 | Windows 放置位置 | 说明 |
+|------|------|------|
+| `wezterm\.wezterm.lua` | `C:\Users\<你的用户名>\.wezterm.lua` | WezTerm 启动时读取 |
+| `git\.gitconfig` | `C:\Users\<你的用户名>\.gitconfig` | 已有配置时只合并 `[alias]` 段，不要覆盖；没有配置时可直接复制 |
+| `git\git_ai_commit.ps1` | `C:\Users\<你的用户名>\git_ai_commit.ps1` | `g ai` 会在这里查找；仅使用别名时可不安装 |
+| `powershell\Microsoft.PowerShell_profile.ps1` | `C:\Users\<你的用户名>\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1` | Windows PowerShell 5.1 的 profile；已有内容时只合并标记段 |
+| `git\g.cmd`（可选） | `C:\Users\<你的用户名>\AppData\Roaming\npm\g.cmd` | 仅 CMD 使用 `g` 时安装；也可以放到任意在 `PATH` 中的目录 |
+
+> 如果 `Documents` 被 OneDrive 接管，PowerShell profile 的实际路径可能不同；请在 **Windows PowerShell** 中执行 `$PROFILE`，以输出为准。PowerShell 7 的 profile 默认位于 `C:\Users\<你的用户名>\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`，使用它时还需要把 WezTerm 的 `default_prog` 改为 `pwsh.exe`。
+>
+> profile 脚本通过 `[Environment]::GetFolderPath('UserProfile')` 获取当前用户目录，不依赖外部环境变量。下方组件 README 命令中的 `$userProfile = 'C:\Users\你的用户名'` 是占位变量，请改为你的实际用户目录。
+
 ## 快速开始
 
 推荐按顺序安装：

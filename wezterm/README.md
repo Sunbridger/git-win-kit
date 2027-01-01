@@ -4,9 +4,9 @@
 
 ## 文件
 
-| 文件 | 说明 |
-|------|------|
-| `.wezterm.lua` | WezTerm 个人配置，安装到 `$HOME\.wezterm.lua` |
+| 文件 | Windows 放置位置 | 说明 |
+|------|------|------|
+| `.wezterm.lua` | `C:\Users\<你的用户名>\.wezterm.lua` | WezTerm 个人配置 |
 
 ## 已启用的设置
 
@@ -38,7 +38,9 @@
 在仓库根目录执行：
 
 ```powershell
-$dest = Join-Path $HOME '.wezterm.lua'
+# 将下一行路径改为你的实际 Windows 用户目录
+$userProfile = 'C:\Users\你的用户名'
+$dest = Join-Path $userProfile '.wezterm.lua'
 
 if (Test-Path $dest) {
     Copy-Item $dest "$dest.bak-$(Get-Date -Format yyyyMMdd-HHmmss)"

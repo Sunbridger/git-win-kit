@@ -4,11 +4,11 @@
 
 ## 文件
 
-| 文件 | 说明 |
-|------|------|
-| `.gitconfig` | Git 全局别名，**只包含 `[alias]` 段** |
-| `git_ai_commit.ps1` | AI 提交助手（Windows PowerShell 5.1+，依赖 `claude` CLI） |
-| `g.cmd` | 可选的 CMD 启动器，让 CMD 也能使用 `g` 和 `g ai` |
+| 文件 | Windows 放置位置 | 说明 |
+|------|------|------|
+| `.gitconfig` | `C:\Users\<你的用户名>\.gitconfig` | Git 全局别名，**只包含 `[alias]` 段** |
+| `git_ai_commit.ps1` | `C:\Users\<你的用户名>\git_ai_commit.ps1` | AI 提交助手（Windows PowerShell 5.1+，依赖 `claude` CLI） |
+| `g.cmd` | 任意在 `PATH` 中的目录，例如 `C:\Users\<你的用户名>\AppData\Roaming\npm\g.cmd` | 可选的 CMD 启动器，让 CMD 也能使用 `g` 和 `g ai` |
 
 ## 别名
 
@@ -23,7 +23,7 @@
 | `git d` | `git diff` |
 | `git last` | `git log -1 HEAD` |
 
-> `.gitconfig` 只包含 `[alias]` 段，不包含 `user.name`、邮箱、凭据 helper、颜色、diff、log 等设置。这样合并到已有的 `$HOME\.gitconfig` 时不会覆盖个人配置。
+> `.gitconfig` 只包含 `[alias]` 段，不包含 `user.name`、邮箱、凭据 helper、颜色、diff、log 等设置。这样合并到已有的 `C:\Users\<你的用户名>\.gitconfig` 时不会覆盖个人配置。
 
 ## 安装
 
@@ -47,7 +47,9 @@ git --version
 
 ```powershell
 $repo = (Get-Location).Path
-$config = Join-Path $HOME '.gitconfig'
+# 将下一行路径改为你的实际 Windows 用户目录
+$userProfile = 'C:\Users\你的用户名'
+$config = Join-Path $userProfile '.gitconfig'
 
 if (Test-Path $config) {
     Copy-Item $config "$config.bak-$(Get-Date -Format yyyyMMdd-HHmmss)"
@@ -72,11 +74,13 @@ git config --global user.email "你的邮箱"
 
 ### 3. 安装 AI 提交助手
 
-`g` 函数按 `$HOME\git_ai_commit.ps1` 查找该脚本，因此复制到用户主目录：
+该文件应放到 `C:\Users\<你的用户名>\git_ai_commit.ps1`，`g` 函数会在这个位置查找：
 
 ```powershell
-Copy-Item .\git\git_ai_commit.ps1 (Join-Path $HOME 'git_ai_commit.ps1')
-Unblock-File (Join-Path $HOME 'git_ai_commit.ps1')
+# 将下一行路径改为你的实际 Windows 用户目录
+$userProfile = 'C:\Users\你的用户名'
+Copy-Item .\git\git_ai_commit.ps1 (Join-Path $userProfile 'git_ai_commit.ps1')
+Unblock-File (Join-Path $userProfile 'git_ai_commit.ps1')
 ```
 
 如果只需要使用别名、不需要 `g ai`，这一步可以跳过。
@@ -90,12 +94,13 @@ Unblock-File (Join-Path $HOME 'git_ai_commit.ps1')
 CMD 没有 PowerShell profile，可把 `g.cmd` 复制到 `PATH` 中的任意目录。例如使用已在 `PATH` 里的 npm 全局目录：
 
 ```powershell
-$cmdDir = Join-Path $env:APPDATA 'npm'
+# 也可以改成任意已在 PATH 中的目录
+$cmdDir = 'C:\Users\你的用户名\AppData\Roaming\npm'
 if (-not (Test-Path $cmdDir)) { New-Item -ItemType Directory -Path $cmdDir | Out-Null }
 Copy-Item .\git\g.cmd (Join-Path $cmdDir 'g.cmd')
 ```
 
-`g.cmd` 会把 `%USERPROFILE%\.local\bin` 临时加入子进程 `PATH`，以便找到 Claude Code；`g ai` 调用的脚本位置也是 `%USERPROFILE%\git_ai_commit.ps1`。
+`g.cmd` 会把 `C:\Users\<你的用户名>\.local\bin` 临时加入子进程 `PATH`，以便找到 Claude Code；`g ai` 调用的脚本位置是 `C:\Users\<你的用户名>\git_ai_commit.ps1`。
 
 ### 6. 验证
 

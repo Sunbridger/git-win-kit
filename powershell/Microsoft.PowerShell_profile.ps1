@@ -1,7 +1,17 @@
 
 # >>> git-win-kit >>>
-function g { if ($args[0] -eq 'ai') { & "$HOME\git_ai_commit.ps1" } else { git @args } }
-if (($env:Path -split ';') -notcontains "$HOME\.local\bin") { $env:Path = "$HOME\.local\bin;$env:Path" }
+function g {
+    if ($args[0] -eq 'ai') {
+        $userProfile = [Environment]::GetFolderPath('UserProfile')
+        & (Join-Path $userProfile 'git_ai_commit.ps1')
+    }
+    else {
+        git @args
+    }
+}
+$gitWinKitLocalBin = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.local\bin'
+if (($env:Path -split ';') -notcontains $gitWinKitLocalBin) { $env:Path = "$gitWinKitLocalBin;$env:Path" }
+Remove-Variable gitWinKitLocalBin -ErrorAction SilentlyContinue
 # <<< git-win-kit <<<
 
 # >>> git-win-kit prompt >>>
@@ -20,7 +30,8 @@ function prompt {
 
     $savedLastExitCode = $LASTEXITCODE
     $currentPath = $ExecutionContext.SessionState.Path.CurrentLocation.Path
-    if ($currentPath -ieq $HOME) {
+    $userProfile = [Environment]::GetFolderPath('UserProfile')
+    if ($currentPath -ieq $userProfile) {
         $displayPath = '~'
     } else {
         $displayPath = Split-Path -Leaf $currentPath

@@ -3,14 +3,14 @@
 Windows PowerShell 的 profile，提供：
 
 - `g` 命令：除 `ai` 外，其他参数原样传给 Git；
-- 将 `%USERPROFILE%\.local\bin` 加入当前 PowerShell 会话的 `PATH`，用于 Claude Code 原生安装；
+- 将当前用户目录下的 `.local\bin`（默认 `C:\Users\<你的用户名>\.local\bin`）加入当前 PowerShell 会话的 `PATH`，用于 Claude Code 原生安装；
 - Oh My Zsh `robbyrussell` 风格的彩色 Git 提示符。
 
 ## 文件
 
-| 文件 | 说明 |
-|------|------|
-| `Microsoft.PowerShell_profile.ps1` | Windows PowerShell 5.1 用户 profile（已在 Windows PowerShell 5.1 实测） |
+| 文件 | Windows 放置位置 | 说明 |
+|------|------|------|
+| `Microsoft.PowerShell_profile.ps1` | `C:\Users\<你的用户名>\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1` | Windows PowerShell 5.1 用户 profile（已在 Windows PowerShell 5.1 实测） |
 
 ## 提示符效果
 
@@ -44,10 +44,11 @@ C:\Users\<你的用户名>\Documents\WindowsPowerShell\Microsoft.PowerShell_prof
 - 如果 `Documents` 已被 OneDrive 接管，实际路径可能不同；请在 **Windows PowerShell** 中执行 `$PROFILE`，以输出的路径为准。
 - PowerShell 7（`pwsh.exe`）的默认路径是 `C:\Users\<你的用户名>\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`。如果只在 PowerShell 7 中使用，需要把文件复制到该路径，并把 WezTerm 的 `default_prog` 改为 `pwsh.exe`；如果两种 PowerShell 都使用，可以分别复制到各自的 `$PROFILE`。
 - 下面安装命令中的 `.\powershell\...` 均假设当前目录是克隆后的仓库根目录。
+- profile 内部通过 `[Environment]::GetFolderPath('UserProfile')` 获取当前用户目录，不依赖外部环境变量。
 
 ## 安装
 
-要求：Windows PowerShell 5.1+、Git for Windows；如果要使用 `g ai`，还需要按 [git/README.md](../git/README.md) 安装 `git/git_ai_commit.ps1` 到 `$HOME\git_ai_commit.ps1`。
+要求：Windows PowerShell 5.1+、Git for Windows；如果要使用 `g ai`，还需要按 [git/README.md](../git/README.md) 把 `git/git_ai_commit.ps1` 安装到 `C:\Users\<你的用户名>\git_ai_commit.ps1`。
 
 先备份已有 profile：
 
