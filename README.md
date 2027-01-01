@@ -6,7 +6,7 @@ Windows 10 / 11 开发环境配置与使用说明：Git 快捷别名、WezTerm �
 
 | 目录 | 内容 |
 |------|------|
-| [`git/`](git/README.md) | Git 全局别名（仅 `[alias]`）、`g` 命令（PowerShell / CMD）、`g ai` AI 提交助手与安装步骤 |
+| [`git/`](git/README.md) | Git 全局别名（仅 `[alias]`）、PowerShell 的 `g` 命令、`g ai` AI 提交助手与安装步骤 |
 | [`wezterm/`](wezterm/README.md) | WezTerm 配置：Catppuccin Mocha 主题、JetBrains Mono 字体、集成标签顶栏和新标签 `+` |
 | [`powershell/`](powershell/README.md) | Windows PowerShell profile：`g` 函数与 Oh My Zsh `robbyrussell` 风格彩色提示符 |
 | [`magic-keyboard/`](magic-keyboard/README.md) | Apple 妙控键盘在 Windows 下使用 PowerToys 的键位映射说明 |
@@ -22,7 +22,6 @@ Windows 10 / 11 开发环境配置与使用说明：Git 快捷别名、WezTerm �
 | `git\.gitconfig` | `C:\Users\<你的用户名>\.gitconfig` | 已有配置时只合并 `[alias]` 段，不要覆盖；没有配置时可直接复制 |
 | `git\git_ai_commit.ps1` | `C:\Users\<你的用户名>\git_ai_commit.ps1` | `g ai` 会在这里查找；仅使用别名时可不安装 |
 | `powershell\Microsoft.PowerShell_profile.ps1` | `C:\Users\<你的用户名>\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1` | Windows PowerShell 5.1 的 profile；已有内容时只合并标记段 |
-| `git\g.cmd`（可选） | `C:\Users\<你的用户名>\AppData\Roaming\npm\g.cmd` | 仅 CMD 使用 `g` 时安装；也可以放到任意在 `PATH` 中的目录 |
 
 > 如果 `Documents` 被 OneDrive 接管，PowerShell profile 的实际路径可能不同；请在 **Windows PowerShell** 中执行 `$PROFILE`，以输出为准。PowerShell 7 的 profile 默认位于 `C:\Users\<你的用户名>\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`，使用它时还需要把 WezTerm 的 `default_prog` 改为 `pwsh.exe`。
 >

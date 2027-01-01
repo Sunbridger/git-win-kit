@@ -1,6 +1,6 @@
 # Git 快捷别名与 AI 提交助手
 
-把常用的 Git 操作映射为短命令，并在 PowerShell / CMD 中通过 `g` 使用；可选 `g ai` 借助 Claude CLI 生成中文提交信息。
+把常用的 Git 操作映射为短命令，并在 PowerShell 中通过 `g` 使用；可选 `g ai` 借助 Claude CLI 生成中文提交信息。
 
 ## 文件
 
@@ -8,7 +8,6 @@
 |------|------|------|
 | `.gitconfig` | `C:\Users\<你的用户名>\.gitconfig` | Git 全局别名，**只包含 `[alias]` 段** |
 | `git_ai_commit.ps1` | `C:\Users\<你的用户名>\git_ai_commit.ps1` | AI 提交助手（Windows PowerShell 5.1+，依赖 `claude` CLI） |
-| `g.cmd` | 任意在 `PATH` 中的目录，例如 `C:\Users\<你的用户名>\AppData\Roaming\npm\g.cmd` | 可选的 CMD 启动器，让 CMD 也能使用 `g` 和 `g ai` |
 
 ## 别名
 
@@ -89,22 +88,9 @@ Unblock-File (Join-Path $userProfile 'git_ai_commit.ps1')
 
 `g` 函数、Claude 的 `PATH` 和彩色提示符统一放在 [powershell/README.md](../powershell/README.md) 中，请按其中步骤配置。
 
-### 5. CMD 中使用 `g`（可选）
+### 5. 验证
 
-CMD 没有 PowerShell profile，可把 `g.cmd` 复制到 `PATH` 中的任意目录。例如使用已在 `PATH` 里的 npm 全局目录：
-
-```powershell
-# 也可以改成任意已在 PATH 中的目录
-$cmdDir = 'C:\Users\你的用户名\AppData\Roaming\npm'
-if (-not (Test-Path $cmdDir)) { New-Item -ItemType Directory -Path $cmdDir | Out-Null }
-Copy-Item .\git\g.cmd (Join-Path $cmdDir 'g.cmd')
-```
-
-`g.cmd` 会把 `C:\Users\<你的用户名>\.local\bin` 临时加入子进程 `PATH`，以便找到 Claude Code；`g ai` 调用的脚本位置是 `C:\Users\<你的用户名>\git_ai_commit.ps1`。
-
-### 6. 验证
-
-重新打开 PowerShell（或 CMD）后，在任意 Git 仓库中运行：
+重新打开 PowerShell 后，在任意 Git 仓库中运行：
 
 ```powershell
 g --version
@@ -132,7 +118,6 @@ g l
 | 现象 | 原因 / 解决 |
 |------|------------|
 | PowerShell 中 `g` 不是可识别的命令 | 尚未配置或加载 profile；查看 [powershell/README.md](../powershell/README.md)，然后新开窗口或运行 `. $PROFILE` |
-| CMD 中 `g` 不是内部或外部命令 | 未复制 `g.cmd`，或所在目录不在 `PATH` 中；重新打开 CMD 后再试 |
 | 运行脚本报“禁止运行脚本” | 执行 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 | `g ai` 提示未找到 claude | 安装 Claude CLI，确认 `claude --version` 可用并重新打开终端 |
 | 提交时提示 Please tell me who you are | 设置 `git config --global user.name` 和 `git config --global user.email`，或使用仓库级身份 |
