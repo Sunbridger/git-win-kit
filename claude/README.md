@@ -25,7 +25,7 @@
 | 主题 | `auto` |
 | 状态栏 | 通过 `powershell -NoProfile -File ...` 调用 `statusline.ps1` |
 
-`statusline.ps1` 只依赖 Windows PowerShell 5.1+，不需要 `jq`、Python 或 Node.js。它读取 Claude Code 从标准输入传入的 JSON，并显示模型名、当前文件夹名和上下文窗口使用情况。脚本本身不访问网络。
+`statusline.ps1` 只依赖 Windows PowerShell 5.1+，不需要 `jq`、Python 或 Node.js。它读取 Claude Code 从标准输入传入的 JSON，并显示 ANSI 彩色状态栏：模型名（青色）、当前文件夹（蓝色）以及相对完整上下文窗口的 token 使用量（如 `118k/1049k (11%)`）。使用率低于 50% 显示绿色，50%–74% 显示黄色，75% 及以上显示红色。脚本本身不访问网络。
 
 ## 安装
 
