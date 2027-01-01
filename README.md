@@ -10,7 +10,7 @@ Windows 10 / 11 开发环境配置与使用说明：Git 快捷别名、WezTerm �
 | [`wezterm/`](wezterm/README.md) | WezTerm 配置：Catppuccin Mocha 主题、JetBrains Mono 字体、集成标签顶栏和新标签 `+` |
 | [`powershell/`](powershell/README.md) | Windows PowerShell profile：`g` 函数与 Oh My Zsh `robbyrussell` 风格彩色提示符 |
 | [`magic-keyboard/`](magic-keyboard/README.md) | Apple 妙控键盘在 Windows 下使用 PowerToys 的键位映射说明 |
-| [`magic-trackpad/`](magic-trackpad/README.md) | Apple 妙控板 2（USB，AMD64）Windows 10 / 11 Precision Touchpad 驱动下载与安装说明 |
+| [`magic-trackpad/`](magic-trackpad/README.md) | Apple 妙控板 2 驱动：上游稳定版 v2.3.1 的官方下载地址、校验值和安装说明（仓库不保存二进制） |
 
 ## 快速开始
 
