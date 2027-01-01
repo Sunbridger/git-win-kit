@@ -1,0 +1,9 @@
+[alias]
+    s = status
+    a = add .
+    c = checkout
+    cm = commit -m
+    ca = commit --amend --no-edit
+    l = log --graph --decorate --oneline --all
+    d = diff
+    last = log -1 HEAD

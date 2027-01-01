@@ -1,0 +1,81 @@
+# WezTerm 配置
+
+`wezterm/.wezterm.lua` 是当前在用的 WezTerm 配置。它让 WezTerm 默认启动 Windows PowerShell，搭配 [PowerShell profile](../powershell/README.md) 后呈现 `robbyrussell` 风格提示符。
+
+## 文件
+
+| 文件 | 说明 |
+|------|------|
+| `.wezterm.lua` | WezTerm 个人配置，安装到 `$HOME\.wezterm.lua` |
+
+## 已启用的设置
+
+| 设置 | 值 / 作用 |
+|------|-----------|
+| `default_prog` | `powershell.exe -NoLogo`，启动即加载 PowerShell profile |
+| `color_scheme` | `Catppuccin Mocha` |
+| `font` / `font_size` | `JetBrains Mono` / `11` |
+| `window_background_opacity` | `0.94`，轻微透明 |
+| `window_decorations` | `INTEGRATED_BUTTONS|RESIZE`，由 WezTerm 绘制集成式顶栏 |
+| `integrated_title_button_style` | `Windows` 风格的最小化 / 最大化 / 关闭按钮 |
+| `integrated_title_buttons` | `Hide`、`Maximize`、`Close` |
+| `enable_tab_bar` / `use_fancy_tab_bar` | 启用并始终显示现代样式标签栏 |
+| `show_new_tab_button_in_tab_bar` | 标签栏显示新建标签按钮 `+` |
+| `show_tabs_in_tab_bar` / `show_close_tab_button_in_tabs` | 显示标签及每个标签的关闭按钮 |
+| `hide_tab_bar_if_only_one_tab` | `false`，只有一个标签时也显示，保证 `+` 可见 |
+| `tab_bar_at_bottom` | `false`，标签栏在顶部 |
+| `scrollback_lines` | `10000` |
+| `default_cursor_style` | `BlinkingBar` |
+
+## 安装
+
+要求：
+
+- WezTerm，版本需支持集成标题按钮（20230408 或更新；本配置在 `20240203-110809-5046fc22` 上验证）；
+- 已安装 `JetBrains Mono` 字体；
+- 按 [powershell/README.md](../powershell/README.md) 配置 PowerShell profile，提示符才会显示分支和颜色。
+
+在仓库根目录执行：
+
+```powershell
+$dest = Join-Path $HOME '.wezterm.lua'
+
+if (Test-Path $dest) {
+    Copy-Item $dest "$dest.bak-$(Get-Date -Format yyyyMMdd-HHmmss)"
+    # 已有配置时不要覆盖：打开两个文件，将需要的设置合并进现有配置
+    notepad $dest
+}
+else {
+    Copy-Item .\wezterm\.wezterm.lua $dest
+}
+```
+
+保存后新开一个标签或重开 WezTerm。如果已有 `.wezterm.lua`，不要直接覆盖；将仓库配置中需要的字段合并进现有文件即可。
+
+## 顶栏说明
+
+`INTEGRATED_BUTTONS|RESIZE` 会让标签、`+`、最小化、最大化、关闭按钮都显示在顶部同一条由 WezTerm 自绘的顶栏里（类似 Windows Terminal），不使用 Windows 原生标题栏；原生标题栏无法容纳标签和 `+`。
+
+如果更希望使用 Windows 原生标题栏，可把：
+
+```lua
+window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
+integrated_title_button_style = 'Windows'
+integrated_title_buttons = { 'Hide', 'Maximize', 'Close' }
+```
+
+改为：
+
+```lua
+window_decorations = 'TITLE | RESIZE'
+```
+
+这样标题栏会恢复为系统样式，标签栏和 `+` 则显示在它下方的独立一行。
+
+## 提示符颜色
+
+提示符的绿色 / 红色箭头、青色目录、蓝色 `git:(`、红色分支、黄色 `✗` 来自 PowerShell profile，不是 WezTerm 主题本身。WezTerm 只负责把这些 ANSI 颜色渲染为 Catppuccin Mocha 的对应色值。
+
+## 验证
+
+已在本机验证配置加载退出码为 0、无警告、字体解析到 `JetBrains Mono`，并在真实交互式 PowerShell 中验证了提示符各颜色分支。
