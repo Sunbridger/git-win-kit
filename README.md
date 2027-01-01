@@ -65,4 +65,5 @@ g ai                 # Claude 生成中文提交信息，确认后提交
 - `git/.gitconfig` 只保留 `[alias]` 段，不包含用户名、邮箱、凭据、颜色等设置；合并到已有配置时不会覆盖个人设置。
 - `g ai` 需要先登录 Claude CLI；确认后它会执行 `git add .` 和 `git commit --no-verify`，使用前请确认整个工作区都是要提交的内容。
 - Claude Code 当前配置指向 DeepSeek 远程 API，模型请求和 `g ai` 需要联网；详见 [claude/README.md](claude/README.md)。
+- `claude/settings.json` 将权限模式设为 `bypassPermissions` 并跳过危险模式确认提示，会绕过日常权限确认；请只在信任的环境中使用，详见 [claude/README.md](claude/README.md)。
 - 各组件目录内都有自己的 README，包含安装、验证和注意事项。

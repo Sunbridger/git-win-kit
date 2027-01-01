@@ -11,6 +11,10 @@
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": 786432
   },
   "theme": "auto",
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "skipDangerousModePermissionPrompt": true,
   "statusLine": {
     "type": "command",
     "command": "powershell -NoProfile -File C:/Users/<你的用户名>/.claude/statusline.ps1"

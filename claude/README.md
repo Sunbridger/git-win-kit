@@ -23,7 +23,11 @@
 | 推理强度 | `CLAUDE_CODE_EFFORT_LEVEL = max` |
 | 自动压缩窗口 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW = 786432` |
 | 主题 | `auto` |
+| 权限模式 | `permissions.defaultMode = bypassPermissions`（默认绕过权限确认） |
+| 危险模式提示 | `skipDangerousModePermissionPrompt = true`（跳过危险模式提示） |
 | 状态栏 | 通过 `powershell -NoProfile -File ...` 调用 `statusline.ps1` |
+
+> **权限安全提示**：这份配置会把 Claude Code 的默认权限模式设为 `bypassPermissions`，并设置 `skipDangerousModePermissionPrompt = true`，因此会跳过日常权限确认和危险模式提示，工具可以在不逐项询问的情况下运行。请只在信任的机器和仓库中使用。如果不希望这样，可将 `permissions.defaultMode` 改为 `"default"`（或删除该字段）并删除 `skipDangerousModePermissionPrompt`。
 
 `statusline.ps1` 只依赖 Windows PowerShell 5.1+，不需要 `jq`、Python 或 Node.js。它读取 Claude Code 从标准输入传入的 JSON，并显示 ANSI 彩色状态栏：模型名（青色）、当前文件夹（蓝色）以及相对完整上下文窗口的 token 使用量（如 `118k/1049k (11%)`）。使用率低于 50% 显示绿色，50%–74% 显示黄色，75% 及以上显示红色。脚本本身不访问网络。
 
