@@ -32,6 +32,19 @@ Windows PowerShell 的 profile，提供：
 - 分离 HEAD 时，分支位置显示短提交哈希。
 - 通过 `g` 或直接输入 `git ...` 都能使用；提示符每次渲染都会调用 Git 查询分支与状态，在超大仓库中可能有轻微延迟。
 
+## 新 Windows 上放在哪里？
+
+本仓库的 WezTerm 配置使用 `powershell.exe`（Windows PowerShell 5.1），因此该 profile 应放到当前用户的 Windows PowerShell profile 路径：
+
+```text
+C:\Users\<你的用户名>\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+```
+
+- 仓库里的源文件是 `powershell\Microsoft.PowerShell_profile.ps1`，复制到上述位置后文件名保持不变。
+- 如果 `Documents` 已被 OneDrive 接管，实际路径可能不同；请在 **Windows PowerShell** 中执行 `$PROFILE`，以输出的路径为准。
+- PowerShell 7（`pwsh.exe`）的默认路径是 `C:\Users\<你的用户名>\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`。如果只在 PowerShell 7 中使用，需要把文件复制到该路径，并把 WezTerm 的 `default_prog` 改为 `pwsh.exe`；如果两种 PowerShell 都使用，可以分别复制到各自的 `$PROFILE`。
+- 下面安装命令中的 `.\powershell\...` 均假设当前目录是克隆后的仓库根目录。
+
 ## 安装
 
 要求：Windows PowerShell 5.1+、Git for Windows；如果要使用 `g ai`，还需要按 [git/README.md](../git/README.md) 安装 `git/git_ai_commit.ps1` 到 `$HOME\git_ai_commit.ps1`。
