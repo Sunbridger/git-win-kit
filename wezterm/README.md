@@ -21,7 +21,7 @@
 | `integrated_title_buttons` | `Hide`、`Maximize`、`Close` |
 | `enable_tab_bar` / `use_fancy_tab_bar` | 启用并始终显示现代样式标签栏 |
 | `show_new_tab_button_in_tab_bar` | 标签栏显示新建标签按钮 `+` |
-| `show_tabs_in_tab_bar` / `show_close_tab_button_in_tabs` | 显示标签及每个标签的关闭按钮 |
+| `show_tabs_in_tab_bar` | 显示标签；fancy 标签栏默认自带标签关闭按钮，无需额外配置 |
 | `hide_tab_bar_if_only_one_tab` | `false`，只有一个标签时也显示，保证 `+` 可见 |
 | `tab_bar_at_bottom` | `false`，标签栏在顶部 |
 | `scrollback_lines` | `10000` |
@@ -74,10 +74,12 @@ window_decorations = 'TITLE | RESIZE'
 
 这样标题栏会恢复为系统样式，标签栏和 `+` 则显示在它下方的独立一行。
 
+> 注意：不要在配置里写 `show_close_tab_button_in_tabs`。该字段目前只在 WezTerm **nightly** 构建中提供（默认 `true`，用于关闭标签上的关闭按钮）；稳定版 `20240203-110809-5046fc22` 不认识它，启动时会报 `` `show_close_tab_button_in_tabs` is not a valid Config field `` 并拒绝加载配置。稳定版的 fancy 标签栏默认就会绘制标签关闭按钮，删掉该行即可。
+
 ## 提示符颜色
 
 提示符的绿色 / 红色箭头、青色目录、蓝色 `git:(`、红色分支、黄色 `✗` 来自 PowerShell profile，不是 WezTerm 主题本身。WezTerm 只负责把这些 ANSI 颜色渲染为 Catppuccin Mocha 的对应色值。
 
 ## 验证
 
-已在本机验证配置加载退出码为 0、无警告、字体解析到 `JetBrains Mono`，并在真实交互式 PowerShell 中验证了提示符各颜色分支。
+已在 `20240203-110809-5046fc22` 上验证：`wezterm start` 启动时无 `Configuration Error` 报错，字体解析到 `JetBrains Mono`；提示符各颜色分支已在交互式 PowerShell 中验证。
